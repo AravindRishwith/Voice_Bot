@@ -26,7 +26,7 @@
       <p class="ok-msg" id="loginOk" role="status" hidden></p>
       <button class="btn primary block" type="submit">Sign in</button>
       <button class="link-btn" type="button" id="forgotLink">Forgot password?</button>
-      <a class="back" href="/">← Back to the assistant</a>
+      <a class="back" href="../">← Back to the assistant</a>
     </form>
 
     <form class="login-card" id="resetForm" hidden autocomplete="off">
@@ -73,7 +73,7 @@
       </nav>
       <div class="side-foot">
         <div class="brain" id="brainStatus"><span class="dot"></span><div><b>Assistant</b><small>Checking…</small></div></div>
-        <a class="btn ghost block sm" href="/" target="_blank" rel="noopener">Open live assistant ↗</a>
+        <a class="btn ghost block sm" href="../" target="_blank" rel="noopener">Open live assistant ↗</a>
         <button class="btn text block sm" id="logoutBtn" type="button">Sign out</button>
       </div>
     </aside>
@@ -87,6 +87,10 @@
         </div>
         <div class="topbar-actions" id="topActions"></div>
       </header>
+      <div class="banner demo-banner" id="demoBanner" hidden>
+        <span><b>Online demo.</b> Everything here is saved only in this browser, so try anything. Run the project yourself for a real shared dashboard.</span>
+        <button class="btn gold sm" type="button" id="resetDemo">Reset demo data</button>
+      </div>
       <div class="banner" id="pwBanner" hidden>
         You're using the default admin password. <a href="#/settings" style="color:inherit;font-weight:600;text-decoration:underline">Change it in Assistant settings</a> before sharing this dashboard.
       </div>

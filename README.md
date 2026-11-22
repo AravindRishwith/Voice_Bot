@@ -2,6 +2,8 @@
 
 A humanized, voice-first customer support assistant with a **user side** (the website customers talk to) and an **admin side** (the dashboard support teams run it from). It runs entirely on its own built-in support engine: no API keys, no outside AI service, no per-message cost.
 
+**Live demo:** https://aravindrishwith.github.io/AI-Customer-Support-Chat-System-VoiceBot-/ (admin: [/admin/](https://aravindrishwith.github.io/AI-Customer-Support-Chat-System-VoiceBot-/admin/), password `lumen-admin`)
+
 Light "green & gold" theme: warm white and cream surfaces, British racing green, deep gold accents.
 
 ## Run it
@@ -59,3 +61,15 @@ Sample conversations and tickets are seeded so the dashboard isn't empty; remove
 | Admin dashboard | `public/admin/*` |
 
 To reset all data, stop the server and delete `data/db.json`; it's re-seeded on the next start. To connect real systems, replace the functions in `server/tools.js` with calls to your own order, billing and ticketing APIs.
+
+## GitHub Pages (online demo)
+
+GitHub Pages can't run the Node server, so the online demo is a browser-only build: the same engine, tools and admin logic run in the visitor's browser and save to that browser's storage. Each visitor gets their own copy of the demo data; **Reset demo data** in the admin restores it. On the demo, the password-reset code is shown on screen because there's no server terminal.
+
+To rebuild and redeploy:
+
+```bash
+npm run build:pages
+```
+
+That writes `dist-pages/`, which is published to the `gh-pages` branch. Browser-only files live in `pages/` (`db.js` for localStorage, `local-api.js` answering the site's `/api` calls).

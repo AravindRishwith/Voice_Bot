@@ -125,6 +125,10 @@ async function requestCode(btn) {
     const r = await api("POST", "/forgot");
     $("#resetStep1").hidden = true;
     $("#resetStep2").hidden = false;
+    if (r.demoCode) {
+      // Online demo (GitHub Pages): there's no server terminal, so the code is shown here.
+      $("#resetStep2 .sub").innerHTML = `Online demo: there's no server terminal here, so your code is <b>${esc(r.demoCode)}</b>. When you run Aria yourself, it only appears in the server terminal.`;
+    }
     if (r.alreadySent) $("#resetError").textContent = "A code was sent less than a minute ago. Use that one, or wait a moment and send a new one.";
     $("#resetCode").focus();
   } catch (err) {
@@ -229,6 +233,16 @@ async function boot() {
   $("#app").hidden = false;
   setAssistantStatus(me.botEnabled);
   $("#pwBanner").hidden = !me.usingDefaultPassword;
+  const demo = $("#demoBanner");
+  demo.hidden = !me.staticDemo;
+  if (me.staticDemo && !demo.dataset.bound) {
+    demo.dataset.bound = "1";
+    $("#resetDemo").onclick = async () => {
+      if (!confirm("Reset the demo on this browser? Conversations, edits and your password go back to the starting sample data.")) return;
+      await api("POST", "/reset-demo");
+      location.reload();
+    };
+  }
   refreshBadges();
   view.dataset.page = "";
   route();
