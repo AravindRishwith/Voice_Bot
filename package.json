@@ -1,0 +1,14 @@
+{
+  "name": "aria-voice-support",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "description": "Humanized voice support assistant with a customer site and an admin dashboard",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  }
+}

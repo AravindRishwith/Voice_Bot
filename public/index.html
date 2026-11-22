@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aria · Voice Support</title>
+  <meta name="description" content="Aria is a humanized AI voice support assistant. Talk naturally, interrupt anytime, and get real things done." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232c6a50'/%3E%3Cstop offset='1' stop-color='%23c39a3a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='26' fill='url(%23g)'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+    <div class="grid"></div>
+  </div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a href="#top" class="brand" aria-label="Aria home">
+      <span class="brand-mark"></span>
+      <span>Aria</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#demo">Live demo</a>
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-right">
+      <button class="brain-badge" id="brainBadge" type="button" title="Assistant status">
+        <span class="dot"></span><span id="brainText">Connecting…</span>
+      </button>
+      <a class="admin-link" href="/admin/">Admin</a>
+      <button class="btn primary sm" data-talk type="button">Talk to Aria</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO + CONSOLE -->
+    <section class="hero">
+      <div class="hero-copy reveal">
+        <span class="eyebrow"><span class="pulse"></span>Voice-first customer support</span>
+        <h1>Support that<br /><span class="grad">actually listens.</span></h1>
+        <p class="lede">Meet Aria. It talks like a person, picks up on how you feel, lets you cut in mid-sentence, and actually gets things done: tracking orders, sorting refunds, opening tickets. No hold music. No phone trees.</p>
+        <div class="hero-ctas">
+          <button class="btn primary lg" data-talk type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg>
+            Start talking
+          </button>
+          <a class="btn ghost lg" href="#try">Ideas to try</a>
+        </div>
+        <ul class="hero-proof">
+          <li><b>Streams</b><span>speaks while it thinks</span></li>
+          <li><b>Interrupt</b><span>just start talking</span></li>
+          <li><b>6 actions</b><span>real tools, live</span></li>
+        </ul>
+        <p class="kbd-hint"><kbd>Space</kbd> talk / interrupt &nbsp;·&nbsp; <kbd>Esc</kbd> stop</p>
+      </div>
+
+      <div class="console reveal" id="demo">
+        <div class="console-top">
+          <div class="agent">
+            <span class="agent-ava"></span>
+            <div>
+              <b>Aria</b>
+              <small id="stateText">Tap the orb to start</small>
+            </div>
+          </div>
+          <div class="console-actions">
+            <button class="icon-btn" id="muteBtn" type="button" title="Voice replies on/off" aria-pressed="true">
+              <svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l5 4V6L7 10H3Zm13.5 2a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4ZM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6Z"/></svg>
+              <svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l5 4V6L7 10H3Zm18.3-.3-1.4-1.4L17.6 10.6 15.3 8.3l-1.4 1.4 2.3 2.3-2.3 2.3 1.4 1.4 2.3-2.3 2.3 2.3 1.4-1.4-2.3-2.3 2.3-2.3Z"/></svg>
+            </button>
+            <button class="icon-btn" id="settingsBtn" type="button" title="Voice settings" aria-expanded="false" aria-controls="settings">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.5 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5L19.4 13ZM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z" transform="translate(-1 0)"/></svg>
+            </button>
+            <button class="icon-btn" id="resetBtn" type="button" title="New conversation">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7Z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="stage">
+          <canvas id="orb" aria-hidden="true"></canvas>
+          <button class="orb-hit" id="orbBtn" type="button" aria-label="Talk to Aria"></button>
+          <div class="mood-chip" id="moodChip"><span></span>sounding calm</div>
+          <p class="caption" id="caption" aria-live="polite"></p>
+        </div>
+
+        <div class="settings" id="settings" hidden>
+          <label class="field">
+            <span>Voice</span>
+            <select id="voiceSelect"></select>
+          </label>
+          <label class="field">
+            <span>Speed <output id="rateOut">1.0×</output></span>
+            <input type="range" id="rateInput" min="0.8" max="1.3" step="0.05" value="1" />
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="handsFree" checked />
+            <span class="track"></span>
+            <span>Hands-free: keep listening after Aria replies</span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="bargeIn" />
+            <span class="track"></span>
+            <span>Voice interrupt: talk over Aria to cut in <em>(best with headphones)</em></span>
+          </label>
+        </div>
+
+        <div class="transcript" id="transcript" aria-live="polite">
+          <div class="note" id="welcomeNote">
+            <b>Just talk.</b> Ask where an order is, ask for a refund, or tell Aria you're having a rough day. Try order numbers <code>48213</code>, <code>51907</code>, <code>39420</code>.
+          </div>
+        </div>
+
+        <div class="chips" id="chips">
+          <button type="button" class="chip">Where's my order 48213?</button>
+          <button type="button" class="chip">My package 51907 is late and I'm annoyed</button>
+          <button type="button" class="chip">Can I return order 39420?</button>
+          <button type="button" class="chip">I need a real person</button>
+        </div>
+
+        <form class="composer" id="composer" autocomplete="off">
+          <input id="textInput" type="text" placeholder="Type a message, or press Space to talk…" aria-label="Message Aria" maxlength="2000" />
+          <button class="mic-btn" id="micBtn" type="button" aria-label="Talk" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg>
+          </button>
+          <button class="send-btn" type="submit" aria-label="Send">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></svg>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Order tracking</span><span>Refunds &amp; returns</span><span>Password resets</span><span>Plan changes</span><span>Warranty claims</span><span>Callbacks</span><span>Human handoff</span><span>Mood-aware replies</span>
+        <span>Order tracking</span><span>Refunds &amp; returns</span><span>Password resets</span><span>Plan changes</span><span>Warranty claims</span><span>Callbacks</span><span>Human handoff</span><span>Mood-aware replies</span>
+      </div>
+    </div>
+
+    <!-- FEATURES -->
+    <section class="section" id="features">
+      <div class="section-head reveal">
+        <span class="eyebrow">Why it feels human</span>
+        <h2>Not a phone tree.<br />A conversation.</h2>
+      </div>
+      <div class="features">
+        <article class="feature reveal">
+          <div class="f-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16v11H7l-3 3V4Zm4 4v2h8V8H8Zm0 3v2h5v-2H8Z"/></svg></div>
+          <h3>Talks like a person</h3>
+          <p>Short, natural sentences, real contractions, a bit of humor when it fits. It starts speaking the moment the first sentence is ready.</p>
+        </article>
+        <article class="feature reveal">
+          <div class="f-icon"><svg viewBox="0 0 24 24"><path d="M6 5h4v14H6V5Zm8 0h4v14h-4V5Z"/></svg></div>
+          <h3>Interrupt anytime</h3>
+          <p>Tap the orb, press Space, or just talk over it. Aria stops, remembers what it was saying, and picks up from what you said.</p>
+        </article>
+        <article class="feature reveal">
+          <div class="f-icon"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-9.3-8.6C1 9.3 2.7 5.5 6.3 5.1c2-.2 3.7.9 4.7 2.4 1-1.5 2.7-2.6 4.7-2.4 3.6.4 5.3 4.2 3.6 7.3C19 16.6 12 21 12 21Z"/></svg></div>
+          <h3>Picks up on your mood</h3>
+          <p>Frustrated? It slows down and softens. Good news? It brightens up. Its voice, pace and colors all change with the tone of the conversation.</p>
+        </article>
+        <article class="feature reveal">
+          <div class="f-icon"><svg viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 9-12h-7l1-8Z"/></svg></div>
+          <h3>Actually does things</h3>
+          <p>Looks up orders, checks refund windows, searches help articles, opens tickets and books callbacks, with a live card for each one.</p>
+        </article>
+        <article class="feature reveal">
+          <div class="f-icon"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-2a7 7 0 1 1-2.05-4.95L14 10h7V3l-2.64 2.64A8.97 8.97 0 0 0 12 3Zm-1 5v5l4.25 2.52.77-1.28-3.52-2.09V8H11Z"/></svg></div>
+          <h3>Remembers the thread</h3>
+          <p>Say "that order" and it knows which one. Tell it your name once and it'll use it, without overdoing it.</p>
+        </article>
+        <article class="feature reveal">
+          <div class="f-icon"><svg viewBox="0 0 24 24"><path d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 2c-2.7 0-8 1.3-8 4v2h10v-2c0-1.1.4-2.1 1.2-3-1.3-.6-2.5-1-3.2-1Zm8 0c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4Z"/></svg></div>
+          <h3>Knows when to hand off</h3>
+          <p>Ask for a person and you get one: a ticket with the full context, plus a callback if you want it. It's honest that it's an AI.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section" id="how">
+      <div class="section-head reveal">
+        <span class="eyebrow">Under the hood</span>
+        <h2>Listen. Understand.<br />Act. Speak.</h2>
+      </div>
+      <ol class="pipeline">
+        <li class="step reveal"><span class="num">01</span><h3>Listen</h3><p>Your browser turns speech into text as you talk, with live captions, and notices when you've finished your thought.</p></li>
+        <li class="step reveal"><span class="num">02</span><h3>Understand</h3><p>Aria's support engine works out what you need, remembers what you said earlier, and picks a tone to match how you're feeling.</p></li>
+        <li class="step reveal"><span class="num">03</span><h3>Act</h3><p>When it needs facts, it calls real tools (orders, refunds, help center, tickets) instead of guessing.</p></li>
+        <li class="step reveal"><span class="num">04</span><h3>Speak</h3><p>Replies stream back sentence by sentence, so Aria starts talking right away, with pace and pitch shaped by mood.</p></li>
+      </ol>
+    </section>
+
+    <!-- TRY SAYING -->
+    <section class="section" id="try">
+      <div class="section-head reveal">
+        <span class="eyebrow">Ideas to try</span>
+        <h2>Say anything.<br />Here are some ideas.</h2>
+      </div>
+      <div class="tries">
+        <button type="button" class="try reveal" data-say="Hi! I'm Sam. Where's my order 48213?"><span>“Hi! I'm Sam. Where's my order 48213?”</span><small>Name memory + order lookup</small></button>
+        <button type="button" class="try reveal" data-say="This is ridiculous, order 51907 was supposed to be here days ago."><span>“This is ridiculous, order 51907 was supposed to be here days ago.”</span><small>Empathy mode</small></button>
+        <button type="button" class="try reveal" data-say="I want to return order 39420."><span>“I want to return order 39420.”</span><small>Refund check</small></button>
+        <button type="button" class="try reveal" data-say="I forgot my password and I'm locked out."><span>“I forgot my password and I'm locked out.”</span><small>Help center search</small></button>
+        <button type="button" class="try reveal" data-say="What plan am I on and how many points do I have?"><span>“What plan am I on and how many points do I have?”</span><small>Account overview</small></button>
+        <button type="button" class="try reveal" data-say="Can someone call me back tomorrow morning?"><span>“Can someone call me back tomorrow morning?”</span><small>Callback booking</small></button>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats reveal">
+      <div><b data-count="24" data-suffix="/7">0</b><span>always on</span></div>
+      <div><b data-count="6">0</b><span>live support actions</span></div>
+      <div><b data-count="6">0</b><span>emotional tones</span></div>
+      <div><b data-count="0" data-suffix=" min">0</b><span>on hold</span></div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="section-head reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2>Good questions.</h2>
+      </div>
+      <div class="faq">
+        <details class="reveal"><summary>Which browsers support voice?</summary><p>Voice input works in Chrome, Edge and Safari. Firefox can still use voice replies, and you can always type. Allow the microphone when your browser asks.</p></details>
+        <details class="reveal"><summary>Is Aria pretending to be human?</summary><p>No. Aria sounds natural, but if you ask, it will always tell you it's an AI assistant, and it hands off to a person whenever you want one.</p></details>
+        <details class="reveal"><summary>Does it need an API key or an AI subscription?</summary><p>No. Aria runs on its own built-in support engine on your server, so there are no API keys or per-message costs. Speech uses your browser: Chrome and Edge need an internet connection for speech recognition, while Safari can often recognize speech on the device.</p></details>
+        <details class="reveal"><summary>Who manages Aria behind the scenes?</summary><p>Support teams use the admin dashboard to read every conversation, work tickets and callbacks, edit help articles and order details, and tune Aria's name, greeting and tone. Changes take effect on the next reply.</p></details>
+        <details class="reveal"><summary>Is the order data real?</summary><p>No. Lumen and its orders are fictional sample data. Swap the tools in <code>server/tools.js</code> for your own APIs to connect real systems.</p></details>
+        <details class="reveal"><summary>Why can't I interrupt by voice on speakers?</summary><p>On speakers the mic can hear Aria's own voice. Turn on "Voice interrupt" in settings when you wear headphones, or just tap the orb or press Space to cut in.</p></details>
+      </div>
+    </section>
+
+    <section class="cta reveal">
+      <h2>Go on, say <em>hi</em>.</h2>
+      <p>It takes one tap. Aria's listening.</p>
+      <button class="btn primary lg" data-talk type="button">Start talking</button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Aria voice support demo · Lumen is a fictional store</span>
+    <span>Built with the Web Speech API · <a href="/admin/">Admin dashboard</a></span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
