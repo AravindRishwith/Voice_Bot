@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aria Admin</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231f4d3a'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23c39a3a'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <!-- LOGIN -->
+  <section class="login" id="login" hidden>
+    <form class="login-card" id="loginForm">
+      <div class="logo"><span class="logo-mark"></span><span>Aria <em>Admin</em></span></div>
+      <h1>Welcome back</h1>
+      <p class="sub">Sign in to manage conversations, tickets and the knowledge base.</p>
+      <label class="field">
+        <span>Admin password</span>
+        <input type="password" id="password" autocomplete="current-password" required autofocus />
+      </label>
+      <p class="error" id="loginError" role="alert"></p>
+      <p class="ok-msg" id="loginOk" role="status" hidden></p>
+      <button class="btn primary block" type="submit">Sign in</button>
+      <button class="link-btn" type="button" id="forgotLink">Forgot password?</button>
+      <a class="back" href="../">← Back to the assistant</a>
+    </form>
+
+    <form class="login-card" id="resetForm" hidden autocomplete="off">
+      <div class="logo"><span class="logo-mark"></span><span>Aria <em>Admin</em></span></div>
+      <h1>Reset password</h1>
+      <div class="reset-step" id="resetStep1">
+        <p class="sub">We'll create a one-time reset code and print it in the <b>terminal where the server is running</b>, so only the person running Aria can see it.</p>
+        <button class="btn primary block" type="button" id="sendCode">Get a reset code</button>
+      </div>
+      <div class="reset-step" id="resetStep2" hidden>
+        <p class="sub">Look for the box saying <b>"Aria admin password reset code"</b> in the server terminal. The code works for 10 minutes.</p>
+        <label class="field">
+          <span>Reset code</span>
+          <input id="resetCode" placeholder="ABCD-EFGH" maxlength="12" autocapitalize="characters" spellcheck="false" required />
+        </label>
+        <label class="field">
+          <span>New password</span>
+          <input type="password" id="resetPw" autocomplete="new-password" minlength="8" required />
+          <small>At least 8 characters.</small>
+        </label>
+        <label class="field">
+          <span>Confirm new password</span>
+          <input type="password" id="resetPw2" autocomplete="new-password" minlength="8" required />
+        </label>
+        <button class="btn primary block" type="submit">Reset password</button>
+        <button class="link-btn" type="button" id="resendCode">Send a new code</button>
+      </div>
+      <p class="error" id="resetError" role="alert"></p>
+      <button class="link-btn" type="button" id="backToLogin">← Back to sign in</button>
+    </form>
+  </section>
+
+  <!-- APP -->
+  <div class="app" id="app" hidden>
+    <aside class="sidebar" id="sidebar">
+      <div class="logo"><span class="logo-mark"></span><span>Aria <em>Admin</em></span></div>
+      <nav class="side-nav" aria-label="Admin sections">
+        <a href="#/overview" data-route="overview"><svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10Zm0 8h8v-6H3v6Zm10 0h8V11h-8v10Zm0-18v6h8V3h-8Z"/></svg>Overview</a>
+        <a href="#/conversations" data-route="conversations"><svg viewBox="0 0 24 24"><path d="M4 4h16v11H7l-3 3V4Zm4 4v2h8V8H8Zm0 3v2h5v-2H8Z"/></svg>Conversations</a>
+        <a href="#/tickets" data-route="tickets"><svg viewBox="0 0 24 24"><path d="M20 6h-2.2A3 3 0 0 0 12 4.8 3 3 0 0 0 6.2 6H4a2 2 0 0 0-2 2v3a2 2 0 0 1 0 4v3a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-3a2 2 0 0 1 0-4V8a2 2 0 0 0-2-2Zm-9 11H8v-2h3v2Zm0-4H8v-2h3v2Zm0-4H8V7h3v2Z"/></svg>Tickets &amp; callbacks<span class="count" id="ticketCount" hidden></span></a>
+        <a href="#/kb" data-route="kb"><svg viewBox="0 0 24 24"><path d="M18 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2ZM9 4h2v5l-1-.75L9 9V4Zm9 16H6V4h1v9l3-2.25L13 13V4h5v16Z"/></svg>Knowledge base</a>
+        <a href="#/orders" data-route="orders"><svg viewBox="0 0 24 24"><path d="M20 8h-3V4H3a2 2 0 0 0-2 2v11h2a3 3 0 0 0 6 0h6a3 3 0 0 0 6 0h2v-5l-3-4ZM6 18.5A1.5 1.5 0 1 1 6 15.5a1.5 1.5 0 0 1 0 3Zm13.5-9 2 2.5H17V9.5h2.5ZM18 18.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/></svg>Orders</a>
+        <a href="#/settings" data-route="settings"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.5 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5L19.4 13ZM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z" transform="translate(-1 0)"/></svg>Assistant settings</a>
+      </nav>
+      <div class="side-foot">
+        <div class="brain" id="brainStatus"><span class="dot"></span><div><b>Assistant</b><small>Checking…</small></div></div>
+        <a class="btn ghost block sm" href="../" target="_blank" rel="noopener">Open live assistant ↗</a>
+        <button class="btn text block sm" id="logoutBtn" type="button">Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn menu" id="menuBtn" type="button" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M3 6h18v2H3V6Zm0 5h18v2H3v-2Zm0 5h18v2H3v-2Z"/></svg></button>
+        <div>
+          <p class="crumb" id="crumb">Admin</p>
+          <h1 id="pageTitle">Overview</h1>
+        </div>
+        <div class="topbar-actions" id="topActions"></div>
+      </header>
+      <div class="banner demo-banner" id="demoBanner" hidden>
+        <span><b>Online demo.</b> Everything here is saved only in this browser, so try anything. Run the project yourself for a real shared dashboard.</span>
+        <button class="btn gold sm" type="button" id="resetDemo">Reset demo data</button>
+      </div>
+      <div class="banner" id="pwBanner" hidden>
+        You're using the default admin password. <a href="#/settings" style="color:inherit;font-weight:600;text-decoration:underline">Change it in Assistant settings</a> before sharing this dashboard.
+      </div>
+      <div class="view" id="view" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <!-- drawer + modal + toast -->
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" aria-hidden="true" tabindex="-1"></aside>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" hidden></div>
+  <div class="tip" id="tip" role="tooltip" hidden></div>
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script type="module" src="../js/local-api.js"></script>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
