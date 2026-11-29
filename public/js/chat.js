@@ -33,6 +33,7 @@ export async function chat({ text, interrupted, sessionId, signal, on }) {
         case "tool_result": on.toolResult?.(ev); break;
         case "error": throw Object.assign(new Error(ev.message), { code: ev.code });
         case "done": return;
+        case "suggest": on.suggest?.(ev); break;
       }
     }
   }

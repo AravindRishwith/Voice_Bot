@@ -3,7 +3,7 @@
 // Events sent: {type:"mood"} {type:"text"} {type:"tool_start"} {type:"tool_result"}
 
 import { db } from "./db.js";
-import { TOOL_LABELS, runTool, pickFiller } from "./tools.js";
+import { TOOL_LABELS, runTool, pickFiller, matchFAQ } from "./tools.js";
 
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const STOP_NAMES = /^(looking|trying|calling|having|not|so|just|really|sorry|here|good|fine|okay|ok|still|done|annoyed|upset|angry|back|new|wondering)$/i;
@@ -115,14 +115,22 @@ export async function respond({ session, conv, text, interrupted, send, signal }
     const r = await tool("create_support_ticket", { summary: `Follow-up on order ${mem.lastOrder}`, category: "order", priority: mem.frustrated ? "high" : "normal" });
     reply = `All set. Ticket ${spellTicket(r.ticket_id)} is open and someone will follow up ${r.expected_reply}.`;
   } else {
-    // Didn't understand: use the admin's wording first, then vary it so repeats sound natural.
-    mem.misses = (mem.misses || 0) + 1;
-    reply = mem.misses === 1 && settings.fallbackMessage
-      ? settings.fallbackMessage
-      : pick([
-          "Sorry, could you say that a different way? I'm best with orders, returns, account stuff and login help.",
-          "Hmm, I didn't quite get that. Try something like \"where's my order\" or \"I need a refund\", or I can get you a person.",
-        ]);
+    // No specific intent matched — try the FAQ knowledge base (case-insensitive).
+    const faq = matchFAQ(text);
+    if (faq) {
+      mood = "calm";
+      reply = `${faq.summary} Want me to walk you through it?`;
+    } else {
+      mem.misses = (mem.misses || 0) + 1;
+      reply = mem.misses === 1 && settings.fallbackMessage
+        ? settings.fallbackMessage
+        : pick([
+            "Sorry, could you say that a different way? I'm best with orders, returns, account stuff and login help.",
+            "Hmm, I didn't quite get that. Try something like \"where's my order\" or \"I need a refund\", or I can get you a person.",
+          ]);
+      // Offer a one-tap escalation to a human specialist.
+      send({ type: "suggest", action: "escalate", label: "Escalate to Support Ticket" });
+    }
   }
 
   send({ type: "mood", mood });

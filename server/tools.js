@@ -109,6 +109,30 @@ export function searchKb(query) {
     .map((x) => ({ id: x.a.id, title: x.a.title, summary: x.a.body }));
 }
 
+// Case-insensitive FAQ keyword match: returns the single best-matching article
+// for a customer query, or null when nothing reasonably matches.
+export function matchFAQ(queryText) {
+  const q = str(queryText).toLowerCase();
+  if (!q) return null;
+  let best = null;
+  let bestScore = 0;
+  for (const a of db().kb) {
+    let s = 0;
+    for (const k of a.keywords || []) {
+      const kw = String(k || "").toLowerCase().trim();
+      if (kw && q.includes(kw)) s += 2;
+    }
+    for (const w of String(a.title || "").toLowerCase().split(/\W+/)) {
+      if (w.length > 3 && q.includes(w)) s += 1;
+    }
+    if (s > bestScore) {
+      bestScore = s;
+      best = { id: a.id, title: a.title, summary: a.body };
+    }
+  }
+  return bestScore > 0 ? best : null;
+}
+
 // ctx: { conversationId }
 export function runTool(name, input = {}, ctx = {}) {
   const d = db();

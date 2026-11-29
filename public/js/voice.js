@@ -32,6 +32,42 @@ export class VoiceEngine extends EventTarget {
       this.loadVoices();
       speechSynthesis.addEventListener?.("voiceschanged", () => this.loadVoices());
     }
+    // Keep the microphone lifecycle in sync with the tab/window so a
+    // backgrounded tab never leaves a stuck recognition instance behind.
+    if (typeof document !== "undefined") {
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) this._autoStop();
+        else this._autoResume();
+      });
+    }
+    if (typeof window !== "undefined") {
+      window.addEventListener("blur", () => this._autoStop());
+      window.addEventListener("focus", () => this._autoResume());
+    }
+  }
+
+  // ---------- lifecycle helpers ----------
+
+  clearTimers() {
+    if (this.silenceTimer) {
+      clearTimeout(this.silenceTimer);
+      this.silenceTimer = null;
+    }
+  }
+
+  /** Called when the tab/window loses focus or the page hides: stop cleanly. */
+  _autoStop() {
+    if (!this.listening && !this.wantListening) return;
+    this.wantListening = false;
+    this.stopListening();
+    this.emit("listenend");
+  }
+
+  /** Called when the tab/window regains focus: start listening again if we were set up to. */
+  _autoResume() {
+    if (!this.wantListening) return;
+    if (this.listening) return;
+    this.startListening();
   }
 
   emit(type, detail) { this.dispatchEvent(new CustomEvent(type, { detail })); }
@@ -143,14 +179,26 @@ export class VoiceEngine extends EventTarget {
     };
     rec.onerror = (e) => {
       if (e.error === "no-speech" || e.error === "aborted") return;
+      // Clean up the recognition instance on any error.
+      this.rec = null;
+      this.listening = false;
       if (e.error === "not-allowed" || e.error === "service-not-allowed") {
         this.wantListening = false;
         this.emit("error", { code: "mic-denied", message: "Microphone access was blocked." });
+        this.emit("listenend");
+      } else if (e.error === "network") {
+        // Network failure — don't auto-restart; let the UI decide.
+        this.wantListening = false;
+        this.emit("error", { code: "network", message: "Speech recognition network error." });
+        this.emit("listenend");
       } else {
         this.emit("error", { code: e.error, message: `Speech recognition error: ${e.error}` });
+        this.emit("listenend");
       }
     };
     rec.onend = () => {
+      // If onerror already cleaned up, rec may already be null.
+      if (!this.rec) return;
       this.rec = null;
       this.listening = false;
       if (this.wantListening) {
@@ -184,6 +232,21 @@ export class VoiceEngine extends EventTarget {
     if (this.rec) {
       try { this.rec.abort(); } catch { /* already stopped */ }
     }
+  }
+
+  /** Fully tear down the engine: abort any in-flight utterance queue, stop listening,
+   * reset recognition state, and clear timers. Call when the user returns to the tab
+   * or the page loses focus. (The visibilitychange/blur/focus listeners are kept;
+   * they're bound once for the page lifetime.) */
+  reset() {
+    this.clearTimers();
+    this.stopListening();
+    this.rec = null;
+    this.finalBuf = "";
+    this.interim = "";
+    this.queue = [];
+    this.speaking = false;
+    this.wantListening = false;
   }
 
   currentTranscript() {

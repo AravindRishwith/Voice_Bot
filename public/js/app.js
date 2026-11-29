@@ -108,7 +108,14 @@ function addBubble(role, text = "") {
 }
 
 function typingDots(bubble) {
-  bubble.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>';
+  const span = document.createElement("span");
+  span.className = "typing";
+  for (let i = 0; i < 3; i++) {
+    const dot = document.createElement("i");
+    span.appendChild(dot);
+  }
+  bubble.textContent = "";
+  bubble.appendChild(span);
 }
 
 // ---------------- tool cards ----------------
@@ -285,6 +292,21 @@ async function runTurn(text, interrupted) {
       turn.bubble = addBubble("aria");
       typingDots(turn.bubble);
     },
+    // One-tap escalation offered when no FAQ answer was found.
+    suggest: (ev) => {
+      if (S.turn !== turn) return;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chip";
+      btn.textContent = ev.label || "Escalate to Support Ticket";
+      btn.style.alignSelf = "flex-start";
+      btn.addEventListener("click", () => {
+        btn.remove();
+        handleUserText("I need to talk to a real person");
+      });
+      el.transcript.appendChild(btn);
+      scrollDown();
+    },
   };
 
   try {
@@ -453,12 +475,15 @@ voice.addEventListener("error", (e) => {
   if (code === "mic-denied") {
     S.active = false;
     setState("idle");
-    toast("Microphone is blocked. Allow it in your browser's address bar, or type instead.", 6000);
+    toast("Microphone access blocked. Please type your query.", 6000);
   } else if (code === "network") {
     toast("Speech recognition needs an internet connection in this browser.");
   } else if (code !== "mic-failed") {
     console.warn(message);
   }
+});
+voice.addEventListener("listenend", () => {
+  if (S.state === "listening") setState("idle");
 });
 voice.addEventListener("voices", () => fillVoices());
 
@@ -677,13 +702,29 @@ $$(".feature").forEach((f) =>
 function load(k, d) {
   try {
     const v = localStorage.getItem(k);
-    return v === null ? d : JSON.parse(v);
+    if (v !== null) return JSON.parse(v);
   } catch {
-    return d;
+    /* localStorage blocked — try sessionStorage */
   }
+  try {
+    const v = sessionStorage.getItem(k);
+    if (v !== null) return JSON.parse(v);
+  } catch {
+    /* sessionStorage blocked */
+  }
+  return d;
 }
 function save(k, v) {
-  try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage blocked */ }
+  try {
+    localStorage.setItem(k, JSON.stringify(v));
+  } catch {
+    /* localStorage full or blocked — fall back to sessionStorage */
+    try {
+      sessionStorage.setItem(k, JSON.stringify(v));
+    } catch {
+      /* both blocked */
+    }
+  }
 }
 
 if (matchMedia("(pointer: coarse)").matches) {

@@ -27,6 +27,14 @@ export function seed() {
     { id: "kb-plan", title: "Change or cancel your plan", keywords: ["plan", "cancel", "upgrade", "downgrade", "subscription", "membership"], body: "Manage your plan under Account → Membership. Changes apply at your next renewal date." },
     { id: "kb-2fa", title: "Turn on two-factor sign-in", keywords: ["2fa", "two factor", "security", "verification", "hacked"], body: "Go to Account → Security and turn on two-factor sign-in with an authenticator app or SMS." },
     { id: "kb-warranty", title: "Warranty coverage", keywords: ["warranty", "broken", "defect", "not working", "stopped working", "repair"], body: "All Lumen devices carry a 1-year limited warranty. Plus members get 2 years." },
+    { id: "kb-tracking", title: "Track your order status", keywords: ["track", "tracking", "where is my order", "status", "where's my order", "where is my package", "delivery status", "shipment status", "order status"], body: "Track your order on the Orders page: enter your 5-digit order number and we'll show the live status, carrier, and estimated arrival. You'll also get a tracking link by email as soon as it ships." },
+    { id: "kb-shipping-delivery", title: "Shipping & delivery times", keywords: ["how long", "shipping time", "delivery time", "when will it arrive", "arrival", "how many days", "express", "next day", "expedited", "free shipping"], body: "Standard shipping takes 3–5 business days. Plus members get free 2-day shipping, and express options arrive in 1–2 business days. Orders ship within 24 hours of confirmation." },
+    { id: "kb-returns-refund", title: "Return & refund policy", keywords: ["return", "refund", "money back", "exchange", "send it back", "return policy", "refund policy", "how to return", "refund status"], body: "Return most items within 30 days of delivery for a full refund. Refunds land on the original payment method in 3–5 business days. Free return labels are included for Plus members." },
+    { id: "kb-damaged-wrong", title: "Damaged or wrong item received", keywords: ["damaged", "wrong item", "broken", "defective", "missing item", "wrong product", "arrived damaged", "wrong size", "incorrect"], body: "If your order arrived damaged, incorrect, or incomplete, contact us within 48 hours with photos. We'll ship a replacement immediately or issue a full refund — no need to return the original." },
+    { id: "kb-cancellation", title: "Cancel or modify your order", keywords: ["cancel order", "cancel my order", "modify order", "change order", "edit order", "stop order", "cancel", "update order"], body: "You can cancel or modify an order within 1 hour of placing it. Go to Orders → select your order → Cancel or Edit. After that window, the order is locked for processing and a return is needed once delivered." },
+    { id: "kb-payment", title: "Payment methods & failed transactions", keywords: ["payment", "payment failed", "card declined", "transaction failed", "credit card", "debit card", "paypal", "apple pay", "google pay", "payment method", "billing"], body: "We accept Visa, MasterCard, American Express, PayPal, Apple Pay, and Google Pay. If a payment fails, check your card details and billing address, then retry. You won't be charged again for a failed transaction." },
+    { id: "kb-promotions", title: "Promo codes & discounts", keywords: ["promo", "promo code", "discount", "coupon", "voucher", "sale", "code not working", "promotion"], body: "Enter your promo code at checkout in the Discount field. One code per order; codes can't be combined. If a code isn't applying, check the expiry date and minimum spend, or contact us for help." },
+    { id: "kb-international", title: "International shipping", keywords: ["international", "worldwide", "overseas", "global shipping", "customs", "duties", "international delivery", "ship to country"], body: "We ship to over 40 countries. International delivery takes 7–14 business days and may include customs duties charged by your local authority. Duties are the customer's responsibility." },
   ].map((a) => ({ ...a, updatedAt: daysAgo(10) }));
 
   // Sample history so the dashboard isn't empty on day one (flagged sample: true).
@@ -61,11 +69,12 @@ export function seed() {
   });
 
   return {
+    schemaVersion: 1,
     settings: {
       assistantName: "Aria",
       companyName: "Lumen",
       greeting: "I'm Aria from Lumen. What can I help you with today?",
-      fallbackMessage: "Hmm, I'm not totally sure I caught that. I can track an order, check a refund, look at your account, or get you a human. Which sounds right?",
+      fallbackMessage: "I couldn't find an exact answer. Would you like to raise a ticket?",
       botEnabled: true,
       offlineMessage: "Our assistant is taking a short break. Please leave a message and a specialist will get back to you soon.",
       defaultVoiceRate: 1,
