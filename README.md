@@ -2,7 +2,7 @@
 
 A humanized, voice-first customer support assistant with a **user side** (the website customers talk to) and an **admin side** (the dashboard support teams run it from). It runs entirely on its own built-in support engine: no API keys, no outside AI service, no per-message cost.
 
-**Live demo:** https://aravindrishwith.github.io/AI-Customer-Support-Chat-System-VoiceBot-/ (admin: [/admin/](https://aravindrishwith.github.io/AI-Customer-Support-Chat-System-VoiceBot-/admin/), password `lumen-admin`)
+**Live demo:** https://aravindrishwith.github.io/AI-Customer-Support-Chat-System-VoiceBot-/ (admin: [/admin/](https://aravindrishwith.github.io/Voice_Bot/), password `lumen-admin`)
 
 Light "green & gold" theme: warm white and cream surfaces, British racing green, deep gold accents.
 
